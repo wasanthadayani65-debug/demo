@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>birthday</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="outer">
+      <div class="inner">
+        <h1 class="head-txt">Do You Wanna Small Gift?</h1>
+      </div>
+      <div class="inner">
+        <img
+          class="gif"
+          id="gif"
+          src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDdtZ2JiZDR0a3lvMWF4OG8yc3p6Ymdvd3g2d245amdveDhyYmx6eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif"
+          alt=""
+        />
+        <img
+          class="gif2"
+          id="gif2"
+          src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHRlYnA2aTUzOGFhMGhlZ2U1Nmswdnp2cGI1ajlkMHZodmc0bm9oYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/W1hd3uXRIbddu/giphy.gif"
+          alt=""
+        />
+      </div>
+
+      <div class="inner">
+        <button class="btn" id="noBtn" onmouseover="move()" onclick="move()">
+          NO
+        </button>
+        <button class="btn" id="yesBtn" onclick="love()">YES</button>
+      </div>
+    </div>
+
+    <script>
+      // function love() {
+      //   document.getElementById("yesBtn").style.display = "none";
+      //   document.getElementById("noBtn").style.display = "none";
+      //   document.querySelector(".head-txt").innerHTML =
+      //     "Wish You a Blessed Birthday!";
+      //   document.getElementById("gif").style.display = "none";
+      //   document.getElementById("gif2").style.display = "flex";
+      // }
+
+      function love() {
+        document.getElementById("yesBtn").style.display = "none";
+        document.getElementById("noBtn").style.display = "none";
+        document.querySelector(".head-txt").innerHTML =
+          "Wish You a Happy Birthday!";
+        document.getElementById("gif").style.display = "none";
+        document.getElementById("gif2").style.display = "flex";
+
+        // Create the new paragraph
+        const newPara = document.createElement("p");
+        newPara.innerText =
+          "I totally planed a cool message.Like the world has been become beautiful and it's been 19 years today.but forgot it the second I started typing.So yeah-hope your day is amazing,just like you.Finally wish you a blessed birthday and long lives!     -mala wade- ";
+        newPara.style.fontSize = "20px";
+        newPara.style.color = "#fff";
+        newPara.style.marginTop = "100px";
+        newPara.style.opacity = 0;
+        newPara.style.transition = "opacity 1s ease";
+
+        // Add paragraph after a short delay
+        setTimeout(() => {
+          document.querySelector(".inner").appendChild(newPara);
+          // Trigger fade-in
+          setTimeout(() => {
+            newPara.style.opacity = 1;
+          }, 100); // slight delay so transition works
+        }, 1000); // 1-second delay after clicking "YES"
+      }
+
+      function move() {
+        var x =
+          Math.random() *
+            (window.innerWidth - document.getElementById("noBtn").offsetWidth) -
+          85;
+        var y =
+          Math.random() *
+            (window.innerHeight -
+              document.getElementById("noBtn").offsetHeight) -
+          48;
+        document.getElementById("noBtn").style.left = `${x}px`;
+        document.getElementById("noBtn").style.top = `${y}px`;
+      }
+    </script>
+  </body>
+</html>
